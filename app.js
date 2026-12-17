@@ -5,7 +5,7 @@
    ============================================================ */
 
 // ---------- ค่าคงที่ ----------
-const APP_VERSION='69';   // เลข build สำหรับ cache-busting (?v=) และเวอร์ชันของร่างใน localStorage
+const APP_VERSION='70';   // เลข build สำหรับ cache-busting (?v=) และเวอร์ชันของร่างใน localStorage
 const APP_RELEASE='2026.11.01';   // เวอร์ชันของระบบที่แสดงให้ผู้ใช้เห็น (ปี.เดือน.รุ่นย่อย)
 const KIOSK_COUNT=20;
 const KIOSKS=Array.from({length:KIOSK_COUNT},(_,i)=>'IMM'+String(i+1).padStart(3,'0'));
@@ -478,9 +478,9 @@ function applyDraft(d){
   if($('pubStart'))$('pubStart').value=d.inspectStart||'';
   if($('pubEnd'))$('pubEnd').value=d.inspectEnd||'';
   if($('pubIssue')){$('pubIssue').value=d.issue||'';if($('pubIssueCount'))$('pubIssueCount').textContent=String((d.issue||'').length);}
-  if($('pubWebPc')){$('pubWebPc').checked=!!d.webPc;if($('lblWebPc'))$('lblWebPc').classList.toggle('on',!!d.webPc);}
+  if($('pubWebPc')){$('pubWebPc').checked=!!d.webPc;webLbl($('pubWebPc'));}
   if($('pubWebPcRemark')){$('pubWebPcRemark').value=d.webPcRemark||'';autoGrow($('pubWebPcRemark'));}
-  if($('pubWebMobile')){$('pubWebMobile').checked=!!d.webMobile;if($('lblWebMobile'))$('lblWebMobile').classList.toggle('on',!!d.webMobile);}
+  if($('pubWebMobile')){$('pubWebMobile').checked=!!d.webMobile;webLbl($('pubWebMobile'));}
   if($('pubWebMobileRemark')){$('pubWebMobileRemark').value=d.webMobileRemark||'';autoGrow($('pubWebMobileRemark'));}
   photoState.issue=(d.issuePhotos||[]).slice();photoState['web-pc']=(d.webPcPhotos||[]).slice();photoState['web-mobile']=(d.webMobilePhotos||[]).slice();
   setKiosks('pubKioskBody',d.kiosks||[]);
@@ -558,7 +558,9 @@ function updatePubDateLabel(){
 // คู่มือการใช้งาน (โหลด guide.html ใน iframe เมื่อเปิดครั้งแรก)
 function openGuide(){const f=$('guideFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','guide.html?v='+APP_VERSION);$('guideModal').classList.add('open');}
 function closeGuide(){$('guideModal').classList.remove('open');}
-function togglePubWeb(cb,lblId){const l=$(lblId);if(l)l.classList.toggle('on',cb.checked);if(cb.checked){const r=$(lblId==='lblWebPc'?'pubWebPcRemark':'pubWebMobileRemark');if(r)r.classList.remove('invalidf');}updatePubSummary();scheduleDraftSave();}
+// ปุ่ม Website 2 สถานะ: ✓ Ready (เขียว) / ✘ Not Ready (แดง) — Not Ready ต้องใส่ Remark เสมอ
+function webLbl(cb){const l=cb.closest('.chk'),s=l&&l.querySelector('span');if(l){l.classList.toggle('on',!!cb.checked);l.classList.toggle('off',!cb.checked);}if(s)s.textContent=cb.checked?'✓ Ready':'✘ Not Ready';}
+function togglePubWeb(cb,lblId){webLbl(cb);if(cb.checked){const r=$(lblId==='lblWebPc'?'pubWebPcRemark':'pubWebMobileRemark');if(r)r.classList.remove('invalidf');}updatePubSummary();scheduleDraftSave();}
 // รายการย่อยของแถว (ปุ่ม tri-state) + สถานะปัจจุบัน
 function subChips(body,id){return SUBSYS.map(s=>body.querySelector('.subchk[data-kiosk="'+id+'"][data-type="'+s.t+'"]'));}
 function subStateEl(body,id,t){const b=body.querySelector('.subchk[data-kiosk="'+id+'"][data-type="'+t+'"]');return b?(b.dataset.state||'no'):'no';}
@@ -966,7 +968,7 @@ function resetPublic(){
   if(editCtx)exitEditMode();else clearDraft();   // เริ่มรอบใหม่ = ล้างร่างเดิม (ออกจากโหมดแก้ไขไม่ลบร่างอื่นในเครื่อง)
   $('pubShift').value='';$('pubOfficer').value='';$('pubEmail').value='';$('pubIssue').value='';$('pubIssueCount').textContent='0';
   if($('pubStart'))$('pubStart').value='';if($('pubEnd'))$('pubEnd').value='';
-  $('pubWebPc').checked=false;$('pubWebMobile').checked=false;$('lblWebPc').classList.remove('on');$('lblWebMobile').classList.remove('on');
+  $('pubWebPc').checked=false;$('pubWebMobile').checked=false;webLbl($('pubWebPc'));webLbl($('pubWebMobile'));
   $('pubWebPcRemark').value='';$('pubWebMobileRemark').value='';
   $('pubKioskBody').innerHTML=kioskRowsHtml();
   photoReadonly=false;resetPhotos();renderAllPhotos('pubKioskBody');
@@ -1278,7 +1280,7 @@ function renderHelp(){
       '<b>Kiosk Checklist (4 โซน)</b> — ขออนุญาต ตม. ก่อน แล้วตรวจ System / RustDesk / Network ของ IMM001–IMM020 ตามโซน และ <b>ต้องเลือก "มี/ไม่มี ตม. ประจำจุด" ให้ครบทั้ง 4 โซน</b> จึงส่งรายงานได้ (กด <b>Check All</b> เมื่อพร้อมครบ 3 รายการ)',
       'ถ้าผู้โดยสารกำลังใช้เครื่อง กดปุ่ม <b>🧍 ผู้โดยสารใช้งานอยู่</b> ระบบติ๊ก System และ Network ให้ เหลือ RustDesk เป็น ⏳ และช่องทดสอบความเร็วของเครื่องนั้นเป็นสีเทา ไม่ต้องทดสอบ',
       'กรอก <b>Network speed test</b> ของแต่ละ Kiosk ที่ทดสอบได้จริง (Download / Upload หน่วย Mbps) — ระบบแสดงและบันทึกเครือข่าย/เวอร์ชัน APK ตามเครื่องใน Remark · ช่องว่างหมายถึงยังไม่ทดสอบ ไม่นับเป็น 0',
-      '<b>Website/Mobile</b> — เปิด tdac.immigration.go.th บน PC และ Mobile แล้วติ๊ก System Ready',
+      '<b>Website/Mobile</b> — เปิด tdac.immigration.go.th บน PC และ Mobile แล้วกดปุ่มเลือก Ready / Not Ready (ถ้า Not Ready ต้องใส่ Remark)',
       'กรอก <b>ปัญหา/ข้อเสนอแนะ</b> จากเจ้าหน้าที่ ตม. (ถ้ามี) และแนบรูปได้สูงสุด 3 รูปต่อช่อง',
       'ที่การ์ด <b>เวลาที่ตรวจสอบเสร็จ</b> พิมพ์เวลาแบบ 24 ชั่วโมง (HH:MM) หรือกด <b>ใช้เวลาปัจจุบัน</b>',
       'กด <b>ส่งรายงานการตรวจสอบ</b> → แถบสรุปด้านบนแสดง Readiness แบบ real-time',
@@ -1372,8 +1374,8 @@ function openReportDetail(id){
     timelineHtml(r)+
     '<div style="overflow:auto"><table class="ktable"><thead><tr><th style="width:90px">Kiosk</th><th>System / RustDesk / Network</th><th style="min-width:150px">Remark</th></tr></thead><tbody id="rdKioskBody">'+kioskRowsHtml()+'</tbody></table></div>'+
     '<div style="overflow:auto;margin-top:12px"><table class="ktable"><thead><tr><th style="width:150px">Platform</th><th style="width:140px">System Ready</th><th>Remark</th></tr></thead><tbody>'+
-      '<tr><td class="kid">Website (PC)</td><td><label class="chk'+(r.webPc?' on':'')+'"><input type="checkbox" id="rdWebPc"'+(r.webPc?' checked':'')+dis+' onchange="this.closest(\'.chk\').classList.toggle(\'on\',this.checked)"><span>System Ready</span></label></td><td><textarea class="remark-input" id="rdWebPcRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webPcRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-pc"></div></td></tr>'+
-      '<tr><td class="kid">Website (Mobile)</td><td><label class="chk'+(r.webMobile?' on':'')+'"><input type="checkbox" id="rdWebMobile"'+(r.webMobile?' checked':'')+dis+' onchange="this.closest(\'.chk\').classList.toggle(\'on\',this.checked)"><span>System Ready</span></label></td><td><textarea class="remark-input" id="rdWebMobileRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webMobileRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-mobile"></div></td></tr>'+
+      '<tr><td class="kid">Website (PC)</td><td><label class="chk'+(r.webPc?' on':' off')+'"><input type="checkbox" id="rdWebPc"'+(r.webPc?' checked':'')+dis+' onchange="webLbl(this)"><span>'+(r.webPc?'✓ Ready':'✘ Not Ready')+'</span></label></td><td><textarea class="remark-input" id="rdWebPcRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webPcRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-pc"></div></td></tr>'+
+      '<tr><td class="kid">Website (Mobile)</td><td><label class="chk'+(r.webMobile?' on':' off')+'"><input type="checkbox" id="rdWebMobile"'+(r.webMobile?' checked':'')+dis+' onchange="webLbl(this)"><span>'+(r.webMobile?'✓ Ready':'✘ Not Ready')+'</span></label></td><td><textarea class="remark-input" id="rdWebMobileRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webMobileRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-mobile"></div></td></tr>'+
     '</tbody></table></div>'+
     '<div class="field" style="margin-top:14px"><label class="label">ปัญหา / ข้อเสนอแนะ</label><textarea class="input" id="rdIssue"'+dis+' style="min-height:90px">'+esc(r.issue)+'</textarea><div class="photo-box" id="rdPhoto-issue"></div></div>';
   $('rdBody').innerHTML=b;
@@ -1396,6 +1398,7 @@ async function saveReportDetail(){
   const date=$('rdDate').value,shift=$('rdShift').value,officer=$('rdOfficer').value;
   if(!date||!shift||!officer)return toast('กรอกวันที่ รอบ และผู้ตรวจให้ครบ',true);
   let rdStartValue,rdEndValue;try{rdStartValue=timeInputValue('rdStart');rdEndValue=timeInputValue('rdEnd');}catch(e){return;}
+  for(const [cb,rm] of [['rdWebPc','rdWebPcRemark'],['rdWebMobile','rdWebMobileRemark']])if(!$(cb).checked&&!($(rm).value||'').trim()){$(rm).classList.add('invalidf');try{$(rm).focus();}catch(_){}return toast('Website ที่ "ไม่พร้อม" (Not Ready) ต้องระบุ Remark เหตุผล',true);}
   const kiosks=readKiosks('rdKioskBody'),st=readinessStats(kiosks,KIOSK_COUNT);
   $('rdSaveBtn').disabled=true;
   const upd={report_date:date,shift,officer,
