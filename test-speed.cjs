@@ -4,12 +4,12 @@ const html=vm.runInContext('kioskRowsHtml()',c);
 assert.equal((html.match(/data-speed="download"/g)||[]).length,20);
 assert.equal((html.match(/data-speed="upload"/g)||[]).length,20);
 const join=vm.runInContext('speedJoin',c),split=vm.runInContext('speedSplit',c);
-const r=split(join('ข้อความเดิม','IMM001', '123.45','67.89'));assert.deepEqual([r.text,r.profile,r.download,r.upload],['ข้อความเดิม','SIM Card / APK 1.0.7','123.45','67.89']);
-assert.ok(join('ข้อความเดิม','IMM001','123.45','67.89').includes('\n- [Network speed test | SIM Card / APK 1.0.7'));
-assert.ok(html.includes('Network speed test: SIM Card / APK 1.0.7'));
+const r=split(join('ข้อความเดิม','IMM001', '123.45','67.89'));assert.deepEqual([r.text,r.profile,r.download,r.upload],['ข้อความเดิม','Wi-Fi AOT TDAC / APK 1.0.7','123.45','67.89']);
+assert.ok(join('ข้อความเดิม','IMM001','123.45','67.89').includes('\n- [Network speed test | Wi-Fi AOT TDAC / APK 1.0.7'));
+assert.ok(!html.includes('SIM Card'));
 // ทุกเครื่องเป็น APK 1.0.7 และไม่มี 1.0.6 เหลือในไฟล์ที่ใช้งานจริง
 const prof=vm.runInContext('speedProfile',c);
-for(let i=1;i<=20;i++)assert.ok(/APK 1\.0\.7$/.test(prof('IMM'+String(i).padStart(3,'0'))),'IMM'+i);
+for(let i=1;i<=20;i++)assert.equal((prof('IMM'+String(i).padStart(3,'0'))),'Wi-Fi AOT TDAC / APK 1.0.7','IMM'+i);
 assert.ok(!/APK 1\.0\.6/.test(fs.readFileSync(__dirname+'/app.js','utf8')+fs.readFileSync(__dirname+'/guide.html','utf8')));
 // รายงานเก่าที่บันทึก APK 1.0.6 ไว้ ต้องคงค่าเดิมเมื่อเปิดแก้แล้วบันทึกซ้ำ (และ DOCX) — ไม่ถูกทับด้วยค่าปัจจุบัน
 const old=split('x\n- [Network speed test | SIM Card / APK 1.0.6 | Download 10 Mbps | Upload 20 Mbps]');

@@ -5,7 +5,7 @@
    ============================================================ */
 
 // ---------- ค่าคงที่ ----------
-const APP_VERSION='68';   // เลข build สำหรับ cache-busting (?v=) และเวอร์ชันของร่างใน localStorage
+const APP_VERSION='69';   // เลข build สำหรับ cache-busting (?v=) และเวอร์ชันของร่างใน localStorage
 const APP_RELEASE='2026.11.01';   // เวอร์ชันของระบบที่แสดงให้ผู้ใช้เห็น (ปี.เดือน.รุ่นย่อย)
 const KIOSK_COUNT=20;
 const KIOSKS=Array.from({length:KIOSK_COUNT},(_,i)=>'IMM'+String(i+1).padStart(3,'0'));
@@ -23,12 +23,8 @@ const IMM_REMARK={'yes':'มีเจ้าหน้าที่ ตม. ปร�
 // เครื่องที่ยังมีหัวข้อ ⏳ เพราะมีผู้โดยสารใช้งานอยู่ — เก็บเป็นบรรทัดในหมายเหตุ (ไม่ต้องเพิ่มคอลัมน์ฐานข้อมูล)
 const PAX_REMARK='ผู้โดยสารใช้งานอยู่';
 // รายละเอียดการเชื่อมต่อ/เวอร์ชัน APK ที่บันทึกพร้อมผลทดสอบความเร็วรายเครื่อง
-const SPEED_PROFILES={
-  IMM001:'SIM Card / APK 1.0.7',IMM002:'SIM Card / APK 1.0.7',IMM003:'Wi-Fi AOT TDAC / APK 1.0.7',
-  IMM011:'SIM Card / APK 1.0.7',IMM012:'SIM Card / APK 1.0.7',IMM013:'Wi-Fi AOT TDAC / APK 1.0.7'
-};
-const SPEED_PROFILE_DEFAULT='Wi-Fi AOT TDAC / APK 1.0.7';   // ponytail: ทุกเครื่องใช้ APK 1.0.7; เครื่องใหม่ที่ไม่อยู่ในรายการ = Wi-Fi + 1.0.7 (เพิ่มรายการเมื่อเครือข่ายต่างจากนี้)
-function speedProfile(id){return SPEED_PROFILES[id]||SPEED_PROFILE_DEFAULT;}
+const SPEED_PROFILE_DEFAULT='Wi-Fi AOT TDAC / APK 1.0.7';   // ponytail: ทุกเครื่อง (IMM001-020) ใช้ Wi-Fi AOT TDAC / APK 1.0.7 เหมือนกัน; ถ้าเครื่องใดต่างออกไปให้เพิ่มแผนที่ id->profile
+function speedProfile(id){return SPEED_PROFILE_DEFAULT;}
 const THAI_MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
 // ---------- globals ----------
