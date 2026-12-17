@@ -23,6 +23,6 @@ assert.ok(guide.includes('Ready / Not Ready'),'guide mentions Ready / Not Ready'
 console.log('PASS website Ready/Not Ready button, reason required');
 // ไม่แสดงช่องเช็คบ็อกซ์ในส่วนที่ 3 (ปุ่มอย่างเดียว) ทั้งฟอร์มและหน้าแอดมิน
 assert.equal((idx.match(/class="chk webchk off" id="lblWeb/g)||[]).length,2,'form labels webchk');
-assert.equal((app.match(/class=\?"chk webchk'\+\(r\.web/g)||[]).length,2,'admin labels webchk');
+assert.equal(app.split("chk webchk'+(r.web").length-1,2,'admin labels webchk');
 assert.ok(/\.chk\.webchk input\{[^}]*opacity:0/.test(idx),'checkbox hidden by css');
 console.log('PASS website checkbox hidden');
