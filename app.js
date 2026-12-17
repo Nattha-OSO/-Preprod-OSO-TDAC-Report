@@ -5,7 +5,7 @@
    ============================================================ */
 
 // ---------- ค่าคงที่ ----------
-const APP_VERSION='70';   // เลข build สำหรับ cache-busting (?v=) และเวอร์ชันของร่างใน localStorage
+const APP_VERSION='71';   // เลข build สำหรับ cache-busting (?v=) และเวอร์ชันของร่างใน localStorage
 const APP_RELEASE='2026.11.01';   // เวอร์ชันของระบบที่แสดงให้ผู้ใช้เห็น (ปี.เดือน.รุ่นย่อย)
 const KIOSK_COUNT=20;
 const KIOSKS=Array.from({length:KIOSK_COUNT},(_,i)=>'IMM'+String(i+1).padStart(3,'0'));
@@ -1374,8 +1374,8 @@ function openReportDetail(id){
     timelineHtml(r)+
     '<div style="overflow:auto"><table class="ktable"><thead><tr><th style="width:90px">Kiosk</th><th>System / RustDesk / Network</th><th style="min-width:150px">Remark</th></tr></thead><tbody id="rdKioskBody">'+kioskRowsHtml()+'</tbody></table></div>'+
     '<div style="overflow:auto;margin-top:12px"><table class="ktable"><thead><tr><th style="width:150px">Platform</th><th style="width:140px">System Ready</th><th>Remark</th></tr></thead><tbody>'+
-      '<tr><td class="kid">Website (PC)</td><td><label class="chk'+(r.webPc?' on':' off')+'"><input type="checkbox" id="rdWebPc"'+(r.webPc?' checked':'')+dis+' onchange="webLbl(this)"><span>'+(r.webPc?'✓ Ready':'✘ Not Ready')+'</span></label></td><td><textarea class="remark-input" id="rdWebPcRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webPcRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-pc"></div></td></tr>'+
-      '<tr><td class="kid">Website (Mobile)</td><td><label class="chk'+(r.webMobile?' on':' off')+'"><input type="checkbox" id="rdWebMobile"'+(r.webMobile?' checked':'')+dis+' onchange="webLbl(this)"><span>'+(r.webMobile?'✓ Ready':'✘ Not Ready')+'</span></label></td><td><textarea class="remark-input" id="rdWebMobileRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webMobileRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-mobile"></div></td></tr>'+
+      '<tr><td class="kid">Website (PC)</td><td><label class="chk webchk'+(r.webPc?' on':' off')+'"><input type="checkbox" id="rdWebPc"'+(r.webPc?' checked':'')+dis+' onchange="webLbl(this)"><span>'+(r.webPc?'✓ Ready':'✘ Not Ready')+'</span></label></td><td><textarea class="remark-input" id="rdWebPcRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webPcRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-pc"></div></td></tr>'+
+      '<tr><td class="kid">Website (Mobile)</td><td><label class="chk webchk'+(r.webMobile?' on':' off')+'"><input type="checkbox" id="rdWebMobile"'+(r.webMobile?' checked':'')+dis+' onchange="webLbl(this)"><span>'+(r.webMobile?'✓ Ready':'✘ Not Ready')+'</span></label></td><td><textarea class="remark-input" id="rdWebMobileRemark"'+dis+' oninput="autoGrow(this)">'+esc(r.webMobileRemark)+'</textarea><div class="photo-box" id="rdPhoto-web-mobile"></div></td></tr>'+
     '</tbody></table></div>'+
     '<div class="field" style="margin-top:14px"><label class="label">ปัญหา / ข้อเสนอแนะ</label><textarea class="input" id="rdIssue"'+dis+' style="min-height:90px">'+esc(r.issue)+'</textarea><div class="photo-box" id="rdPhoto-issue"></div></div>';
   $('rdBody').innerHTML=b;

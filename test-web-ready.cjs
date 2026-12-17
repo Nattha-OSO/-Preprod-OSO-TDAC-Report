@@ -7,7 +7,7 @@ const mk=checked=>{const cls=new Set(),span={textContent:''};const label={classL
 let t=mk(true);webLbl(t.cb);assert.equal(t.span.textContent,'✓ Ready');assert.ok(t.cls.has('on')&&!t.cls.has('off'));
 t=mk(false);webLbl(t.cb);assert.equal(t.span.textContent,'✘ Not Ready');assert.ok(t.cls.has('off')&&!t.cls.has('on'));
 // ฟอร์มสาธารณะ: เริ่มต้น Not Ready และไม่มีข้อความ System Ready ในปุ่ม
-for(const id of ['lblWebPc','lblWebMobile'])assert.ok(new RegExp('id="'+id+'"').test(idx)&&idx.includes('class="chk off" id="'+id+'"'),id+' starts off');
+for(const id of ['lblWebPc','lblWebMobile'])assert.ok(new RegExp('id="'+id+'"').test(idx)&&idx.includes('class="chk webchk off" id="'+id+'"'),id+' starts off');
 assert.ok(!/<span>System Ready<\/span>/.test(idx),'no System Ready button text in form');
 assert.ok(!/<span>System Ready<\/span>/.test(app),'no System Ready button text in admin edit');
 assert.equal((app.match(/onchange=\\?"webLbl\(this\)/g)||[]).length,2,'admin edit toggles label');
@@ -21,3 +21,8 @@ const save=app.slice(app.indexOf('async function saveReportDetail'));
 assert.ok(/\['rdWebPc','rdWebPcRemark'\],\['rdWebMobile','rdWebMobileRemark'\]\]\)if\(!\$\(cb\)\.checked&&!\(\$\(rm\)\.value\|\|''\)\.trim\(\)/.test(save),'admin edit requires reason (PC+Mobile)');
 assert.ok(guide.includes('Ready / Not Ready'),'guide mentions Ready / Not Ready');
 console.log('PASS website Ready/Not Ready button, reason required');
+// ไม่แสดงช่องเช็คบ็อกซ์ในส่วนที่ 3 (ปุ่มอย่างเดียว) ทั้งฟอร์มและหน้าแอดมิน
+assert.equal((idx.match(/class="chk webchk off" id="lblWeb/g)||[]).length,2,'form labels webchk');
+assert.equal((app.match(/class=\?"chk webchk'\+\(r\.web/g)||[]).length,2,'admin labels webchk');
+assert.ok(/\.chk\.webchk input\{[^}]*opacity:0/.test(idx),'checkbox hidden by css');
+console.log('PASS website checkbox hidden');

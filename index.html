@@ -135,6 +135,8 @@
   .chk:hover{border-color:var(--primary);color:var(--primary)}
   .chk input{width:16px;height:16px;cursor:pointer;margin:0}
   .chk.on{background:#dcfce7;border-color:#86efac;color:#15803d}
+  .chk.webchk input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+  .chk.webchk{position:relative}
   .chk.off{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
   .btn-all{border:1px solid var(--line2);background:#fff;color:var(--navy);border-radius:9px;padding:6px 11px;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
   .btn-all.all-checked{background:var(--green);color:#fff;border-color:transparent}
@@ -440,10 +442,10 @@
                 <thead><tr><th style="width:150px">Platform</th><th style="width:150px">System Ready</th><th>Remark</th></tr></thead>
                 <tbody>
                   <tr><td class="kid">Website (PC)</td>
-                    <td><label class="chk off" id="lblWebPc"><input type="checkbox" id="pubWebPc" onchange="togglePubWeb(this,'lblWebPc')"><span>✘ Not Ready</span></label></td>
+                    <td><label class="chk webchk off" id="lblWebPc"><input type="checkbox" id="pubWebPc" onchange="togglePubWeb(this,'lblWebPc')"><span>✘ Not Ready</span></label></td>
                     <td><textarea class="remark-input" id="pubWebPcRemark" maxlength="200" placeholder="ใส่รายละเอียด (จำเป็นหากยังไม่พร้อม)" oninput="autoGrow(this);this.classList.remove('invalidf')"></textarea><div class="photo-box" id="pubPhoto-web-pc"></div></td></tr>
                   <tr><td class="kid">Website (Mobile)</td>
-                    <td><label class="chk off" id="lblWebMobile"><input type="checkbox" id="pubWebMobile" onchange="togglePubWeb(this,'lblWebMobile')"><span>✘ Not Ready</span></label></td>
+                    <td><label class="chk webchk off" id="lblWebMobile"><input type="checkbox" id="pubWebMobile" onchange="togglePubWeb(this,'lblWebMobile')"><span>✘ Not Ready</span></label></td>
                     <td><textarea class="remark-input" id="pubWebMobileRemark" maxlength="200" placeholder="ใส่รายละเอียด (จำเป็นหากยังไม่พร้อม)" oninput="autoGrow(this);this.classList.remove('invalidf')"></textarea><div class="photo-box" id="pubPhoto-web-mobile"></div></td></tr>
                 </tbody>
               </table>
@@ -683,10 +685,10 @@
 <input type="file" id="camFallback" accept="image/*" capture="environment" hidden onchange="handleCamFallback(this)">
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=70"></script>
+<script src="config.js?v=71"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3/dist/jszip.min.js"></script>
-<script src="app.js?v=70"></script>
-<script src="speed-dashboard.js?v=70"></script>
+<script src="app.js?v=71"></script>
+<script src="speed-dashboard.js?v=71"></script>
 </body>
 </html>
